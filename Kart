@@ -1,0 +1,54 @@
+public class Kart {
+    private int kartNo;
+    private String kartİsim;
+    private int kartGN;
+    private int kartT;
+    private int bakiye;
+
+    public Kart(int kartNo, String kartİsim, int kartGN, int kartT, int bakiye) {
+        this.kartNo = kartNo;
+        this.kartİsim = kartİsim;
+        this.kartGN = kartGN;
+        this.kartT = kartT;
+        this.bakiye=bakiye;
+    }
+
+    public int getKartNo() {
+        return kartNo;
+    }
+
+    public String getKartİsim() {
+        return kartİsim;
+    }
+
+    public int getKartGN() {
+        return kartGN;
+    }
+
+    public int getKartT() {
+        return kartT;
+    }
+    public int getBakiye(){
+        return bakiye;
+    }
+    public void setKartNo(int kartNo) {
+        this.kartNo = kartNo;
+    }
+
+    public void setKartİsim(String kartİsim) {
+        this.kartİsim = kartİsim;
+    }
+
+    public void setKartGN(int kartGN) {
+        this.kartGN = kartGN;
+    }
+
+    public void setKartT(int kartT) {
+        this.kartT = kartT;
+    }
+    public void setBakiye(int bakiye){
+        this.bakiye=bakiye;
+    }
+    
+    
+}
