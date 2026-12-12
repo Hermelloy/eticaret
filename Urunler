@@ -1,0 +1,68 @@
+public class Urunler {
+    private String tur ;
+    private String renk;
+    private String marka;
+    private int fiyat;
+    private int tarih;
+    private int stok;
+    public Urunler(String tur, String renk, String marka, int fiyat, int tarih, int stok){
+        this.tur=tur;
+        this.renk=renk;
+        this.marka=marka;
+        this.fiyat=fiyat;
+        this.tarih=tarih;
+        this.stok=stok;
+        
+        
+    }
+
+    public void setTur(String tur) {
+        this.tur = tur;
+    }
+
+    public void setRenk(String renk) {
+        this.renk = renk;
+    }
+
+    public void setMarka(String marka) {
+        this.marka = marka;
+    }
+
+    public void setFiyat(int fiyat) {
+        this.fiyat = fiyat;
+    }
+
+    public void setTarih(int tarih) {
+        this.tarih = tarih;
+    }
+    public void setStok(int stok){
+        this.stok=stok;
+    }
+
+    public String getTur() {
+        return tur;
+    }
+
+    public String getRenk() {
+        return renk;
+    }
+
+    public String getMarka() {
+        return marka;
+    }
+
+    public int getFiyat() {
+        return fiyat;
+    }
+
+    public int getTarih() {
+        return tarih;
+    }
+    public int getStok(){
+        return stok;
+    }
+  public void bilgi(){
+      System.out.println(tur+" "+renk+" "+marka+" "+fiyat+" "+tarih+" "+stok);
+     
+  }
+}
