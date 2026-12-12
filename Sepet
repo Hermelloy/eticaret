@@ -1,0 +1,42 @@
+public class Sepet {
+    private Urunler[] urunler=new Urunler[21];
+        Urunler mouse=new Urunler("Mouse","Beyaz","Glorious",1500,2026,5);
+        Urunler klavye=new Urunler("Klavye","Siyah","Rampage",2000,2025,5);
+        Urunler monitor=new Urunler("Monitor","Siyah","Rampage",4000,2026,5);
+        Urunler kulaklik=new Urunler("Kulaklik","Siyah","Hyperx",2000,2025,5);
+    private int adet=0;
+    public void ekle(Urunler urun){
+        if (adet>=urunler.length){
+            System.out.println("sepet dolu");
+            return;
+        }if (urun.getStok()<=0){
+            System.out.println("stok yok");
+            return;
+        }urun.setStok(urun.getStok()-1);
+        urunler[adet]=urun;
+        adet++;
+        System.out.println("sepete eklendi");
+    }
+    public void listele(){
+        if (adet==0){
+            System.out.println("sepet bos");
+            return;
+        }
+        System.out.println("Sepetiniz:");
+        for (int i=0; i<adet; i++){
+            System.out.println((i+1)+"."+urunler[i].getMarka()+" "+urunler[i].getRenk()+" "+urunler[i].getTur()+" "+urunler[i].getFiyat()+" "+urunler[i].getTarih()+" ");
+        }
+        
+    }
+    public int toplam(){
+        int toplam=0;
+        for (int i = 0; i < adet; i++) {
+            toplam+=urunler[i].getFiyat();
+        }
+        System.out.println(toplam);
+        return toplam;
+                
+    }
+    
+    
+}
