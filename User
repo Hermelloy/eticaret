@@ -1,0 +1,71 @@
+public class User {
+    private String isim;
+    private String soyisim;
+    private int yas;
+    private String eposta;
+    private String sifre;
+    private String adres;
+    public User(){
+    }
+    public User(String isim, String soyisim, int yas, String eposta, String sifre, String adres){
+        this.isim=isim;
+        this.soyisim=soyisim;
+        this.yas=yas;
+        this.eposta=eposta;
+        this.sifre=sifre;
+        this.adres=adres;
+    }
+
+    public void setIsim(String isim) {
+        this.isim = isim;
+    }
+
+    public void setSoyisim(String soyisim) {
+        this.soyisim = soyisim;
+    }
+
+    public void setyas(int yas) {
+        this.yas = yas;
+    }
+
+    public void setEposta(String eposta) {
+        this.eposta = eposta;
+    }
+
+    public void setSifre(String sifre) {
+        this.sifre = sifre;
+    }
+
+    public void setAdres(String adres) {
+        this.adres = adres;
+    }
+
+    public String getIsim() {
+        return isim;
+    }
+
+    public String getSoyisim() {
+        return soyisim;
+    }
+
+    public int getyas() {
+        return yas;
+    }
+
+    public String getEposta() {
+        return eposta;
+    }
+
+    public String getSifre() {
+        return sifre;
+    }
+
+    public String getAdres() {
+        return adres;
+    }
+    public void bilgi(){
+        System.out.println(this.eposta+" "+this.sifre);
+    }
+            
+    
+}
