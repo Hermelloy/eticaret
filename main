@@ -1,1 +1,172 @@
+import java.util.Scanner;
 
+/**
+ *
+ * @author bilge
+ */
+public class Main {
+
+    public static void main(String[] args) {
+        boolean odeme = true;
+        Sepet sepet = new Sepet();
+        Scanner sc = new Scanner(System.in);
+        System.out.println("okuducu ticaret sitesine hosgeldiniz oncelikle kayit olmaniz gerekmektedir kayit ekranina yonlendiriliyorsunuz");
+        System.out.println("adiniz");
+        String isim = sc.nextLine();
+        System.out.println("soyadiniz");
+        String soyisim = sc.nextLine();
+        System.out.println("yasiniz");
+        int yas = sc.nextInt();
+        if (yas > 17) {
+            sc.nextLine();
+            System.out.println("e postaniz");
+            String eposta = sc.nextLine();
+            System.out.println("sifreniz");
+            String sifre = sc.nextLine();
+            System.out.println("adresiniz");
+            String adres = sc.nextLine();
+            User user1 = new User(isim, soyisim, yas, eposta, sifre, adres);
+            System.out.println("kayit oldunuz eposta ve sifreniz:");
+            user1.bilgi();
+            System.out.println("urunler listeleniyor...");
+            Urunler mouse = new Urunler("Mouse", "Beyaz", "Glorious", 1500, 2026, 5);
+            Urunler klavye = new Urunler("Klavye", "Siyah", "Rampage", 2000, 2025, 5);
+            Urunler monitor = new Urunler("Monitor", "Siyah", "Rampage", 4000, 2026, 5);
+            Urunler kulaklik = new Urunler("Kulaklik", "Siyah", "Hyperx", 2000, 2025, 5);
+
+            mouse.bilgi();
+            klavye.bilgi();
+            monitor.bilgi();
+            kulaklik.bilgi();
+            boolean devam = true;
+            while (devam == true) {
+                System.out.println("sepete eklemek istediginiz urunlerin turunu yaziniz sepeti goruntulemek icin sepet yazin");
+                String tur = sc.nextLine();
+                switch (tur) {
+                    case "mouse":
+                        sepet.ekle(mouse);
+                        break;
+                    case "klavye":
+                        sepet.ekle(klavye);
+                        break;
+                    case "monitor":
+                        sepet.ekle(monitor);
+                        break;
+                    case "kulaklik":
+                        sepet.ekle(kulaklik);
+                        break;
+                    case "sepet":
+                        sepet.listele();
+                        devam = false;
+                        break;
+                    default:
+                        System.out.println("yanlis giris");
+                }
+            }
+            devam = true;
+            while (devam == true) {
+                System.out.println("sepetinizin toplam tutarini gormek icin toplam, odemeye gecmek icin odeme yazin");
+                String secim = sc.nextLine();
+                switch (secim) {
+                    case "toplam":
+                        sepet.toplam();
+                        break;
+                    case "odeme":
+                        devam = false;
+                        break;
+                    default:
+                        System.out.println("yanlis giris");
+                }
+            }
+            System.out.println("kapida odemek icin kapi, kartla odemek icin kart yaziniz.");
+            String oSecim = sc.nextLine();
+
+            switch (oSecim) {
+                case "kapi":
+                    System.out.println("siparis alindi");
+                    odeme = true;
+                    break;
+
+                case "kart":
+                    System.out.println("kart bilgilerinizi girmeniz icin gerekli ekrana yonlendiriliyorsunuz...");
+                    System.out.println("kart numaranızı giriniz");
+                    int kartNo = sc.nextInt();
+                    System.out.println("kart uzerindeki isim soyisimi giriniz");
+                    sc.nextLine();
+                    String kartİsim = sc.nextLine();
+                    System.out.println("kart uzerindeki guvenlik numarasini giriniz");
+                    int kartGN = sc.nextInt();
+                    System.out.println("kartin uzerinde bulunan yili giriniz");
+                    int kartT = sc.nextInt();
+                    System.out.println("kart bakiyenizi giriniz");
+                    int bakiye = sc.nextInt();
+
+                    if (bakiye < sepet.toplam()) {
+                        System.out.println("odeme alinamadi");
+                        odeme = false;
+                    } else {
+                        bakiye = bakiye - sepet.toplam();
+                        System.out.println("siparis alindi");
+                        odeme = true;
+                    }
+
+                    if (odeme == true) {
+                        System.out.println("sizi guvenli bankacilik ekranina yonlendiriyoruz...");
+                        System.out.println("kartiniz ile iliskilendirilmis telefon numarasina gonderdigimiz kodu giriniz");
+                        sc.nextLine();
+                        String kod = sc.nextLine();
+                        Kart kart = new Kart(kartNo, kartİsim, kartGN, kartT, bakiye);
+                        if (bakiye < sepet.toplam()) {
+                            System.out.println("odeme alinamadi");
+                            odeme = false;
+                        } else {
+                            bakiye = bakiye - sepet.toplam();
+                            System.out.println("siparis alindi");
+                            odeme = true;
+                        }
+                    }
+                    break;
+
+                default:
+                    System.out.println("yanlis giris");
+                    odeme = false;
+                    break;
+            }
+
+            if (odeme == true) {
+                System.out.println("siparis takip icin 1i tuslayin");
+                int tus = sc.nextInt();
+                switch (tus) {
+                    case 1:
+                        System.out.println("takip ekranina yonlendiriliyorsunuz...");
+                        break;
+                    default:
+                        System.out.println("yanlis giris");
+                }
+
+                sc.nextLine();
+                System.out.println("siparisiniz alindi gun gecmesi icin . ya basin");
+                String gun = sc.nextLine();
+                if (gun.equals(".")) {
+                    System.out.println("siparisiniz hazirlaniyor gun gecmesi icin . ya basin");
+                    String gun2 = sc.nextLine();
+                    if (gun2.equals(".")) {
+                        System.out.println("siparisiniz yolda gun gecmesi icin . ya basin");
+                        String gun3 = sc.nextLine();
+                        if (gun3.equals(".")) {
+                            System.out.println("siparisiniz teslim edildi");
+                        } else {
+                            System.out.println("yanlis giris");
+                        }
+                    } else {
+                        System.out.println("yanlis giris");
+                    }
+                } else {
+                    System.out.println("yanlis giris");
+                }
+            }
+        } else {
+            System.out.println("kucuksun");
+        }
+    }
+}
