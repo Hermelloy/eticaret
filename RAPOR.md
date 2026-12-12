@@ -1,3 +1,5 @@
+<img width="756" height="1344" alt="eticaretakis" src="https://github.com/user-attachments/assets/bb39dce2-cc54-4060-b4e9-4b0de043fe4f" />
+<img width="756" height="1344" alt="eticaretakis" src="https://github.com/user-attachments/assets/ef86ef8f-79e6-4a0d-ac06-cc76b6d8a3c4" />
 # Rapor
 
 **Bilgekağan Okuducu**
@@ -93,8 +95,8 @@ classDiagram
 
 ## 4. Akış Diyagramı (Ürün seçiminden sipariş oluşturmaya)
 
-![Akış Diyagramı](<img width="756" height="1344" alt="eticaretakis" src="https://github.com/user-attachments/assets/9c33df53-e09a-4526-9604-d0866b0a1252" />
-)
+![Akış Diyagramı]<img width="756" height="1344" alt="eticaretakis" src="https://github.com/user-attachments/assets/9991025f-aff9-46cc-805e-c45d83cb7c79" />
+
 
 ## 5. Soruların Cevapları
 
