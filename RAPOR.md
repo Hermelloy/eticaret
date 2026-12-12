@@ -6,7 +6,8 @@
 ## 1. UML Sınıf Diyagramı
 
 ![UML Sınıf Diyagramı](<img width="1152" height="864" alt="uml" src="https://github.com/user-attachments/assets/1f6a0b85-32ed-4c3f-a46e-9fbbec4d01f5" />
-)
+)<img width="1152" height="864" alt="uml" src="https://github.com/user-attachments/assets/a6ba9c5b-aac2-4a33-bde9-c2f249d3cb14" />
+
 
 ## 2. Sınıflar, Özellikleri ve Metotları
 classDiagram
